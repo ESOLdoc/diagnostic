@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELA Diagnostic Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --border: #e8e4dc;
+    --border-strong: #c8c2b4;
+    --text: #1a1814;
+    --text-muted: #6b6560;
+    --text-hint: #9e9890;
+    --accent: #2c5f8a;
+    --accent-light: #e8f0f7;
+    --success: #2d6a4f;
+    --success-light: #e9f5ee;
+    --danger: #8b2635;
+    --danger-light: #f9ebed;
+    --warn: #7a5c1e;
+    --warn-light: #fdf3e0;
+    --font-display: 'Lora', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+  html { font-size: 16px; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .shell {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+  .logo-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-family: var(--font-display); font-size: 15px; font-weight: 600;
+  }
+  .logo-text {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Intro */
+  .intro-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+  .intro-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 480px) { .info-grid { grid-template-columns: 1fr; } }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .info-card-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 4px;
+  }
+  .info-card-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .name-field-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+  .field-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+  input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(44,95,138,0.1); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--bg); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: #235078; border-color: #235078; }
+  .btn-primary:disabled { background: var(--border-strong); border-color: var(--border-strong); cursor: not-allowed; }
+  .btn-lg { padding: 13px 28px; font-size: 15px; border-radius: 10px; }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 1.75rem; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .section-pill {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .q-counter { font-size: 13px; color: var(--text-hint); }
+  .timer {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .timer.warn { color: var(--warn); background: var(--warn-light); border-color: #e8c97a; }
+  .progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* Passage */
+  .passage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .passage-source {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 0.75rem;
+  }
+  .passage-text {
+    font-family: var(--font-display);
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--text);
+  }
+  .passage-text p { margin-bottom: 0.85rem; }
+  .passage-text p:last-child { margin-bottom: 0; }
+
+  /* Question */
+  .question-text {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    color: var(--text);
+    white-space: pre-line;
+  }
+  .diff-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .diff-easy { background: var(--success-light); color: var(--success); }
+  .diff-medium { background: var(--warn-light); color: var(--warn); }
+  .diff-hard { background: var(--danger-light); color: var(--danger); }
+
+  /* Choices */
+  .choices { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+  .choice-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 0.875rem 1.125rem;
+    text-align: left;
+    font-size: 14.5px;
+    font-family: var(--font-body);
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    line-height: 1.55;
+    box-shadow: var(--shadow);
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-light); }
+  .choice-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+  .choice-btn.correct { border-color: var(--success); background: var(--success-light); color: var(--success); }
+  .choice-btn.incorrect { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+  .choice-btn:disabled { cursor: default; }
+
+  /* Feedback */
+  .feedback-box {
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    display: none;
+  }
+  .feedback-box.correct { background: var(--success-light); color: var(--success); display: block; }
+  .feedback-box.incorrect { background: var(--danger-light); color: var(--danger); display: block; }
+
+  /* Nav row */
+  .nav-row { display: flex; justify-content: space-between; align-items: center; }
+
+  /* Section transition */
+  .section-banner {
+    background: var(--accent);
+    color: white;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .section-banner h2 { font-family: var(--font-display); font-size: 20px; margin-bottom: 0.4rem; }
+  .section-banner p { font-size: 13.5px; opacity: 0.85; line-height: 1.6; }
+
+  /* Writing */
+  .prompt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .prompt-label {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  .prompt-text {
+    font-family: var(--font-display);
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  textarea {
+    width: 100%;
+    min-height: 200px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    font-size: 15px;
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--surface);
+    resize: vertical;
+    line-height: 1.7;
+    outline: none;
+    transition: border-color 0.15s;
+    box-shadow: var(--shadow);
+  }
+  textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(44,95,138,0.1); }
+  .word-count { font-size: 12px; color: var(--text-hint); text-align: right; margin: 6px 0 1.25rem; }
+
+  /* Results */
+  .results-header { margin-bottom: 2rem; }
+  .results-title { font-family: var(--font-display); font-size: 26px; font-weight: 600; margin-bottom: 0.4rem; }
+  .results-sub { font-size: 14px; color: var(--text-muted); }
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 2rem; }
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.125rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .sc-label { font-size: 11px; color: var(--text-hint); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .sc-value { font-size: 26px; font-weight: 500; font-family: var(--font-display); margin-bottom: 6px; }
+  .sc-badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 20px; font-weight: 500; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.75rem 0; }
+  .domain-section { margin-bottom: 1.75rem; }
+  .domain-section h3 { font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1rem; }
+  .domain-row { margin-bottom: 1rem; }
+  .domain-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .domain-name { color: var(--text); }
+  .domain-pct { color: var(--text-muted); font-weight: 500; }
+  .bar-track { height: 6px; background: var(--border); border-radius: 3px; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.7s ease; }
+  .proficiency-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 1.75rem; }
+  @media (max-width: 540px) { .proficiency-grid { grid-template-columns: 1fr; } }
+  .proficiency-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.125rem 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .proficiency-card h4 { font-size: 13px; font-weight: 500; margin-bottom: 0.75rem; color: var(--text); }
+  .proficiency-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .proficiency-card li { font-size: 12.5px; color: var(--text-muted); padding-left: 1.1rem; position: relative; line-height: 1.5; }
+  .proficiency-card li::before { content: "·"; position: absolute; left: 0; color: var(--text-hint); font-size: 16px; line-height: 1.2; }
+  .writing-section { margin-bottom: 1.75rem; }
+  .writing-section h3 { font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1rem; }
+  .writing-response-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .writing-notes {
+    background: var(--warn-light);
+    border-radius: var(--radius);
+    padding: 0.875rem 1rem;
+    font-size: 13px;
+    color: var(--warn);
+    line-height: 1.6;
+  }
+  .writing-notes strong { font-weight: 500; }
+  .submit-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .submit-section p { font-size: 14px; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.6; }
+  .confirm-screen { text-align: center; padding: 3rem 1rem; }
+  .confirm-icon {
+    width: 64px; height: 64px;
+    background: var(--success-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 28px;
+  }
+  .confirm-title { font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-bottom: 0.75rem; }
+  .confirm-sub { font-size: 14px; color: var(--text-muted); line-height: 1.7; max-width: 420px; margin: 0 auto; }
+  .error-msg { font-size: 13px; color: var(--danger); margin-top: 0.75rem; display: none; }
+  .sending-msg { font-size: 13px; color: var(--text-muted); margin-top: 0.75rem; display: none; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="logo-bar">
+    <div class="logo-mark">E</div>
+    <span class="logo-text">ELA Diagnostic Assessment</span>
+  </div>
+
+  <!-- INTRO -->
+  <div id="screen-intro" class="screen active">
+    <h1 class="intro-title">English Language Arts<br>Diagnostic Test</h1>
+    <p class="intro-sub">This assessment covers reading comprehension, writing & language, and a short writing task. It takes approximately 45–50 minutes. Read each passage carefully and choose the best answer for each question.</p>
+    <div class="info-grid">
+      <div class="info-card"><div class="info-card-label">Duration</div><div class="info-card-value">50 minutes</div></div>
+      <div class="info-card"><div class="info-card-label">Sections</div><div class="info-card-value">3 sections</div></div>
+      <div class="info-card"><div class="info-card-label">Questions</div><div class="info-card-value">18 questions + writing</div></div>
+      <div class="info-card"><div class="info-card-label">Format</div><div class="info-card-value">Multiple choice & written</div></div>
+    </div>
+    <div class="name-field-wrap">
+      <label class="field-label" for="student-name">Your full name</label>
+      <input type="text" id="student-name" placeholder="Enter your name to begin" oninput="checkName()">
+    </div>
+    <div style="text-align:right">
+      <button class="btn btn-primary btn-lg" id="start-btn" onclick="startTest()" disabled>Begin assessment →</button>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="screen-question" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="section-pill" id="section-pill">Section 1 — Reading</span>
+        <span class="timer" id="main-timer">50:00</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px">
+        <span class="q-counter" id="q-counter">Question 1 of 18</span>
+      </div>
+    </div>
+    <div id="passage-area"></div>
+    <div id="diff-badge"></div>
+    <div class="question-text" id="question-text"></div>
+    <div class="choices" id="choices-area"></div>
+    <div class="feedback-box" id="feedback-box"></div>
+    <div class="nav-row">
+      <span></span>
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- WRITING -->
+  <div id="screen-writing" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="section-pill" style="background:#f0e8f5;color:#6b3fa0">Section 3 — Writing</span>
+        <span class="timer" id="writing-timer">15:00</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:94%"></div></div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-label">Writing prompt</div>
+      <div class="prompt-text" id="writing-prompt-text"></div>
+    </div>
+    <textarea id="writing-response" placeholder="Write your response here…" oninput="updateWordCount()"></textarea>
+    <div class="word-count" id="word-count">0 words · aim for 75–150</div>
+    <div class="nav-row">
+      <span></span>
+      <button class="btn btn-primary" onclick="submitWriting()">Finish & submit results →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS (tutor view, shown briefly before submit) -->
+  <div id="screen-results" class="screen">
+    <div class="results-header">
+      <div class="results-title">Assessment complete</div>
+      <div class="results-sub" id="results-student-name"></div>
+    </div>
+    <div class="score-grid" id="score-grid"></div>
+    <hr class="divider">
+    <div class="domain-section">
+      <h3>Domain accuracy</h3>
+      <div id="domain-bars"></div>
+    </div>
+    <hr class="divider">
+    <div class="proficiency-grid" id="proficiency-grid"></div>
+    <hr class="divider">
+    <div class="writing-section">
+      <h3>Writing response</h3>
+      <div class="writing-response-box" id="writing-response-display"></div>
+      <div class="writing-notes" id="writing-notes"></div>
+    </div>
+    <hr class="divider">
+    <div class="submit-section">
+      <p>Your results are ready to send. Click the button below to submit them to your tutor.</p>
+      <button class="btn btn-primary btn-lg" id="submit-btn" onclick="sendResults()">Send results to tutor →</button>
+      <div class="error-msg" id="error-msg">Something went wrong. Please try again.</div>
+      <div class="sending-msg" id="sending-msg">Sending results…</div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <div id="screen-confirm" class="screen">
+    <div class="confirm-screen">
+      <div class="confirm-icon">✓</div>
+      <div class="confirm-title">Results sent!</div>
+      <p class="confirm-sub">Your tutor has received your diagnostic results and will review them before your next session. Great work completing the assessment.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {
+  p1: {
+    source: "Adapted from a profile of marine biologist Sylvia Earle",
+    text: `<p>In 1969, marine biologist Sylvia Earle led the first all-female team of aquanauts in the Tektite II project, living and working underwater for two weeks off the coast of the U.S. Virgin Islands. The team conducted experiments on reef ecosystems while the world watched via live television feeds. Earle later recalled that the public fascination was more about the novelty of women doing the work than about the science itself. "We were doing exactly the same research as the men," she said in an interview decades later, "but the questions were about our hair."</p><p>Since then, Earle has logged more than 7,000 hours underwater and has led more than 100 expeditions. She founded Mission Blue, an organization dedicated to creating marine protected areas — what she calls "hope spots" — across the world's oceans. She argues that protecting the ocean is not merely an environmental issue but a matter of human survival, since the ocean generates more than half of Earth's oxygen and absorbs a significant proportion of the carbon dioxide humans produce.</p>`
+  },
+  p2: {
+    source: "Adapted from a science magazine feature on monarch butterfly migration",
+    text: `<p>The monarch butterfly undertakes one of the most remarkable migrations in the animal kingdom. Each autumn, millions of monarchs travel up to 3,000 miles from their summer breeding grounds in the northeastern United States and Canada to overwintering sites in the mountains of central Mexico. What makes this journey extraordinary is that no individual butterfly completes the round trip: the monarchs that arrive in Mexico in November are the great-great-grandchildren of those that left the previous spring.</p><p>Scientists call this a "multigenerational migration." The butterflies that make the southward journey in fall are a special long-lived generation called the "super generation," capable of living eight or nine months rather than the typical two to six weeks. How they navigate — finding locations their ancestors visited but that they themselves have never seen — remains one of biology's most studied mysteries. Research suggests they use a time-compensated sun compass, sensing the angle of sunlight combined with an internal circadian clock.</p>`
+  },
+  p3: {
+    source: "Adapted from a literary overview of Zora Neale Hurston",
+    text: `<p>When Zora Neale Hurston published Their Eyes Were Watching God in 1937, the novel received a mixed critical reception. Some prominent African American intellectuals of the era, including Richard Wright, criticized it for what they saw as its failure to engage directly with racial politics. Wright wrote that the novel had "no theme, no message, no thought." Hurston herself resisted the idea that Black writers were obligated to write protest literature. She was interested in the interior lives of her characters, in folklore, in the texture of a community's language and ways of being.</p><p>The novel tells the story of Janie Crawford, a Black woman in the rural South, and her journey toward self-discovery across three marriages. It was largely forgotten for decades until Alice Walker wrote an influential 1975 essay that helped revive interest in Hurston's work. Today Their Eyes Were Watching God is widely taught in high schools and universities and is considered a foundational text of both African American literature and American modernism.</p>`
+  },
+  p4: {
+    source: "Adapted from a science news report on urban heat islands",
+    text: `<p>In a study published in the journal Nature, researchers found that cities around the world are warming at roughly twice the global average rate — a phenomenon known as the urban heat island effect. The primary cause is the replacement of natural vegetation with heat-absorbing surfaces such as asphalt and concrete, combined with waste heat generated by vehicles, air conditioners, and industrial activity.</p><p>The consequences are not distributed equally. Low-income neighborhoods in many cities have significantly fewer trees and green spaces than wealthier areas, leading to temperatures that can be 5 to 10 degrees Fahrenheit higher on hot days. Researchers and urban planners increasingly argue that expanding urban tree canopy is one of the most cost-effective strategies for addressing both climate adaptation and environmental justice simultaneously.</p>`
+  }
+};
+
+const QUESTIONS = [
+  {id:"r1",section:"reading",passage:"p1",diff:1,q:"Based on the passage, Earle suggests the public reaction to Tektite II was primarily focused on",choices:["A) the scientific discoveries made by the team","B) the novelty of women in the role rather than the science","C) the technical challenges of living underwater","D) the environmental threats to reef ecosystems"],correct:1,exp:"Earle's remark about questions being about her hair rather than the research indicates the public was focused on gender novelty, not science."},
+  {id:"r2",section:"reading",passage:"p1",diff:2,q:"Which of the following best states the central argument Earle makes in the second paragraph?",choices:["A) The ocean is a more interesting research environment than land.","B) Protecting the ocean is essential for human survival, not just environmental reasons.","C) Marine protected areas are difficult to establish because of political opposition.","D) Earle's career demonstrates that women can succeed in scientific fields."],correct:1,exp:"The passage directly states Earle argues ocean protection is 'a matter of human survival,' pointing to oxygen production and CO₂ absorption."},
+  {id:"r3",section:"reading",passage:"p1",diff:3,q:"The phrase 'hope spots' (paragraph 2) most nearly means",choices:["A) areas of the ocean that are currently free of pollution","B) designated marine areas that Earle believes can be protected and recovered","C) underwater research stations where scientists study reef health","D) regions of the ocean with the highest levels of biodiversity"],correct:1,exp:"'Hope spots' is Earle's name for marine protected areas she works to create — the name reflects optimism about protection and recovery, not current status."},
+  {id:"r4",section:"reading",passage:"p2",diff:1,q:"According to the passage, what makes the monarch migration 'extraordinary'?",choices:["A) The butterflies travel more than 3,000 miles each year.","B) No single butterfly completes both the southward and northward journey.","C) The butterflies use sunlight and internal clocks to navigate.","D) The migration has been studied by scientists for centuries."],correct:1,exp:"The passage explicitly identifies the multigenerational nature — no individual completing the round trip — as the extraordinary aspect."},
+  {id:"r5",section:"reading",passage:"p2",diff:2,q:"Based on the passage, the 'super generation' of monarchs is best described as",choices:["A) butterflies that are larger and stronger than typical monarchs","B) a long-lived generation that makes the southward fall migration","C) monarchs that successfully survive the round trip to Mexico","D) the offspring of butterflies that overwintered in Mexico"],correct:1,exp:"The passage defines the super generation as the long-lived fall migrants, capable of living 8–9 months rather than the typical 2–6 weeks."},
+  {id:"r6",section:"reading",passage:"p2",diff:3,q:"The author describes monarch navigation as 'one of biology's most studied mysteries' primarily to suggest that",choices:["A) Scientists have not made any progress in understanding migration.","B) The sun compass theory has been proven incorrect.","C) Despite significant research, the mechanism is not fully understood.","D) Monarchs are the only species that uses celestial navigation."],correct:2,exp:"'Most studied mysteries' acknowledges both the scientific attention and the fact that it remains unresolved — heavy research has not produced a full explanation."},
+  {id:"r7",section:"reading",passage:"p3",diff:2,q:"Richard Wright's criticism of Their Eyes Were Watching God was primarily that the novel",choices:["A) was too difficult for general audiences to understand","B) lacked direct engagement with racial and political themes","C) was poorly written and relied too heavily on dialect","D) presented a negative view of Black communities in the South"],correct:1,exp:"Wright criticized the novel for having 'no theme, no message, no thought' — the passage frames this as a critique of its failure to engage with racial politics."},
+  {id:"r8",section:"reading",passage:"p3",diff:2,q:"According to the passage, Hurston's literary priorities differed from Wright's in that Hurston was more interested in",choices:["A) reaching a broad white readership","B) writing novels that would be taught in universities","C) exploring interior lives, folklore, and community language","D) responding directly to critics who dismissed her work"],correct:2,exp:"The passage states Hurston 'was interested in the interior lives of her characters, in folklore, in the texture of a community's language.'"},
+  {id:"r9",section:"reading",passage:"p3",diff:3,q:"The author's inclusion of Alice Walker's 1975 essay primarily serves to",choices:["A) argue that Walker is a more important writer than Hurston","B) explain why Hurston's novel was criticized when it was published","C) show that Hurston's reputation was restored through the advocacy of other writers","D) suggest that the novel's quality was not recognized until academic study improved"],correct:2,exp:"The passage uses Walker's essay as the turning point that 'helped revive interest' — demonstrating that Hurston's recovery depended on another writer's championship."},
+  {id:"r10",section:"reading",passage:"p4",diff:2,q:"According to the passage, which factor does NOT directly cause the urban heat island effect?",choices:["A) Heat-absorbing asphalt and concrete surfaces","B) Waste heat from vehicles and air conditioners","C) Fewer trees in low-income neighborhoods","D) Replacement of natural vegetation with built infrastructure"],correct:2,exp:"Fewer trees in low-income neighborhoods worsens heat outcomes but is listed as a consequence of inequitable urban development, not a direct cause of the heat island effect itself."},
+  {id:"w1",section:"writing",diff:1,q:"Which choice best completes the sentence?\n\nThe committee reviewed all the proposals, _______ voted to fund three of them.",choices:["A) and then","B) and then it","C) then","D) then it"],correct:1,exp:"'And then it' correctly joins two independent clauses with a coordinating conjunction and a clear pronoun subject for the second clause."},
+  {id:"w2",section:"writing",diff:1,q:"Identify the error in the following sentence:\n\n'Each of the students in both classrooms are required to submit their projects by Friday.'",choices:["A) 'Each' should be 'All'","B) 'are required' should be 'is required'","C) 'their' should be 'his or her'","D) There is no error"],correct:1,exp:"'Each' is a singular indefinite pronoun and takes a singular verb: 'is required,' not 'are required.'"},
+  {id:"w3",section:"writing",diff:2,q:"A student is revising this sentence for clarity and conciseness:\n\n'The reason that the experiment failed was because of the fact that the temperature was too high.'\n\nWhich revision is best?",choices:["A) The reason the experiment failed was because the temperature was too high.","B) The experiment failed because the temperature was too high.","C) The experiment failed due to the fact of excessive temperature.","D) Because the temperature, the experiment failed."],correct:1,exp:"Option B eliminates the wordy 'the reason that...was because of the fact that' construction, which is a common redundancy."},
+  {id:"w4",section:"writing",diff:2,q:"Read the following paragraph opening:\n\n'Urban gardens have become popular in cities worldwide. Many people enjoy growing their own food. It is also good for the environment. Community can be built through gardening.'\n\nWhich revision best improves the cohesion of these sentences?",choices:["A) Urban gardens have become popular in cities worldwide, and many people enjoy growing their own food, and it is also good for the environment, and community can also be built.","B) Urban gardens have become popular in cities worldwide. It is nice to grow food. The environment benefits. So does community.","C) Urban gardens have become popular in cities worldwide, offering individuals the chance to grow their own food while also strengthening communities and supporting environmental health.","D) Urban gardens are popular. People like them a lot. They help the environment and the community too."],correct:2,exp:"Option C integrates the four choppy sentences into a single, well-constructed sentence with parallel structure and clear logical flow."},
+  {id:"w5",section:"writing",diff:2,q:"Which of the following sentences uses a semicolon correctly?",choices:["A) I wanted to go to the concert; but my parents said no.","B) She studied all night; however, she still felt unprepared for the exam.","C) The team won the championship; that was exciting.","D) He loves soccer; playing it every day after school."],correct:1,exp:"A semicolon followed by a conjunctive adverb like 'however' (with a comma after) is correct. Option A incorrectly places a semicolon before a coordinating conjunction."},
+  {id:"w6",section:"writing",diff:3,q:"A writer wants to add the following sentence to a paragraph about low-income neighborhoods having fewer trees and higher temperatures:\n\n'This disparity has led some researchers to propose mandatory green space requirements in new urban development permits.'\n\nWhere should this sentence be placed?",choices:["A) At the beginning, to introduce the main argument","B) After the sentence describing the temperature difference, to present a proposed solution","C) At the end, as a concluding statement about the paragraph's importance","D) It should not be added — it introduces an unrelated topic"],correct:1,exp:"The proposed sentence offers a policy response to the problem just described (temperature disparity), so it belongs right after that information is presented."},
+  {id:"w7",section:"writing",diff:3,q:"Which choice most effectively combines these two sentences while preserving both ideas?\n\n'Malala Yousafzai survived an assassination attempt. She went on to become the youngest Nobel Peace Prize laureate.'",choices:["A) Malala Yousafzai survived an assassination attempt, and she went on to become the youngest Nobel Peace Prize laureate.","B) Despite surviving an assassination attempt, Malala Yousafzai went on to become the youngest Nobel Peace Prize laureate.","C) Malala Yousafzai survived an assassination attempt; she became the youngest Nobel laureate for peace.","D) Having survived an assassination attempt, Malala Yousafzai, who became the youngest Nobel Peace Prize laureate."],correct:1,exp:"'Despite' creates a meaningful concessive relationship between the two facts, showing the achievement came in the face of adversity — more precise than 'and.'"},
+  {id:"w8",section:"writing",diff:3,q:"A student writes: 'The scientist's findings, along with new data from three independent studies, supports the theory.'\n\nWhat is the grammatical issue, and how should it be corrected?",choices:["A) 'scientist's' should be 'scientists'' — the sentence refers to multiple scientists","B) 'supports' should be 'support' — the subject is 'findings,' not 'data'","C) 'along with' should be 'as well as' — this is the correct connector for compound subjects","D) There is no error — 'data' is the nearest noun to the verb"],correct:1,exp:"The subject is 'findings' (plural); 'along with new data' is a parenthetical phrase that doesn't change the subject, so the verb must be 'support,' not 'supports.'"}
+];
+
+const WRITING_PROMPTS = [
+  {text:"Some people argue that students learn more from working through difficult challenges on their own than from being taught directly by a teacher. Do you agree or disagree? Write a paragraph stating your position and supporting it with at least one specific reason or example. You do not need to address the opposing view.", topic:"independent learning vs. direct instruction"},
+  {text:"Some schools have proposed replacing traditional letter grades with written evaluations that describe what a student has learned. Do you think this would be a better system than letter grades? Write a paragraph stating your position and supporting it with at least one specific reason or example.", topic:"grading systems"}
+];
+
+let S = {
+  studentName: "",
+  queue: [],
+  currentIdx: 0,
+  answers: [],
+  scores: {reading:0, readingTotal:0, writing:0, writingTotal:0},
+  timerInterval: null,
+  timeLeft: 50*60,
+  writingTimer: null,
+  writingTimeLeft: 15*60,
+  answered: false,
+  writingPrompt: null,
+  writingText: "",
+  resultsPayload: ""
+};
+
+function checkName() {
+  const v = document.getElementById("student-name").value.trim();
+  document.getElementById("start-btn").disabled = v.length < 2;
+}
+
+function startTest() {
+  S.studentName = document.getElementById("student-name").value.trim();
+  S.queue = [...QUESTIONS];
+  S.writingPrompt = WRITING_PROMPTS[Math.floor(Math.random()*WRITING_PROMPTS.length)];
+  show("screen-question");
+  startMainTimer();
+  renderQuestion();
+}
+
+function startMainTimer() {
+  S.timerInterval = setInterval(()=>{
+    S.timeLeft--;
+    const m = Math.floor(S.timeLeft/60), s = S.timeLeft%60;
+    const el = document.getElementById("main-timer");
+    el.textContent = m+":"+(s<10?"0":"")+s;
+    if(S.timeLeft<=600) el.classList.add("warn");
+    if(S.timeLeft<=0){ clearInterval(S.timerInterval); showWriting(); }
+  },1000);
+}
+
+function renderQuestion() {
+  const q = S.queue[S.currentIdx];
+  const total = S.queue.length;
+  document.getElementById("q-counter").textContent = "Question "+(S.currentIdx+1)+" of "+total;
+  document.getElementById("progress-fill").style.width = (S.currentIdx/total*100)+"%";
+  document.getElementById("section-pill").textContent = q.section==="reading" ? "Section 1 — Reading" : "Section 2 — Writing & Language";
+  const pa = document.getElementById("passage-area");
+  if(q.passage){
+    const p = PASSAGES[q.passage];
+    pa.innerHTML = `<div class="passage-card"><div class="passage-source">${p.source}</div><div class="passage-text">${p.text}</div></div>`;
+  } else { pa.innerHTML = ""; }
+  const diffMap = {1:"easy",2:"medium",3:"hard"};
+  document.getElementById("diff-badge").innerHTML = `<span class="diff-badge diff-${diffMap[q.diff]||'medium'}">${diffMap[q.diff]||"medium"}</span>`;
+  document.getElementById("question-text").textContent = q.q;
+  const ca = document.getElementById("choices-area");
+  ca.innerHTML = "";
+  q.choices.forEach((c,i)=>{
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = c;
+    btn.onclick = ()=>selectChoice(i);
+    ca.appendChild(btn);
+  });
+  document.getElementById("feedback-box").className = "feedback-box";
+  document.getElementById("feedback-box").textContent = "";
+  document.getElementById("next-btn").disabled = true;
+  S.answered = false;
+}
+
+function selectChoice(idx) {
+  if(S.answered) return;
+  S.answered = true;
+  const q = S.queue[S.currentIdx];
+  const btns = document.querySelectorAll(".choice-btn");
+  btns.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===q.correct) b.classList.add("correct");
+    else if(i===idx && idx!==q.correct) b.classList.add("incorrect");
+  });
+  const correct = idx===q.correct;
+  const fb = document.getElementById("feedback-box");
+  fb.className = "feedback-box "+(correct?"correct":"incorrect");
+  fb.textContent = (correct?"✓ Correct. ":"✗ ")+q.exp;
+  if(q.section==="reading"){ S.scores.readingTotal++; if(correct) S.scores.reading++; }
+  else { S.scores.writingTotal++; if(correct) S.scores.writing++; }
+  S.answers.push({id:q.id,section:q.section,diff:q.diff,correct,chosen:idx});
+  document.getElementById("next-btn").disabled = false;
+}
+
+function nextQuestion() {
+  S.currentIdx++;
+  if(S.currentIdx >= S.queue.length){ clearInterval(S.timerInterval); showWriting(); }
+  else renderQuestion();
+}
+
+function showWriting() {
+  show("screen-writing");
+  document.getElementById("writing-prompt-text").textContent = S.writingPrompt.text;
+  S.writingTimeLeft = 15*60;
+  S.writingTimer = setInterval(()=>{
+    S.writingTimeLeft--;
+    const m = Math.floor(S.writingTimeLeft/60), s = S.writingTimeLeft%60;
+    const el = document.getElementById("writing-timer");
+    el.textContent = m+":"+(s<10?"0":"")+s;
+    if(S.writingTimeLeft<=300) el.classList.add("warn");
+    if(S.writingTimeLeft<=0){ clearInterval(S.writingTimer); submitWriting(); }
+  },1000);
+}
+
+function updateWordCount() {
+  const txt = document.getElementById("writing-response").value.trim();
+  const wc = txt ? txt.split(/\s+/).length : 0;
+  document.getElementById("word-count").textContent = wc+" word"+(wc===1?"":"s")+" · aim for 75–150";
+}
+
+function submitWriting() {
+  clearInterval(S.writingTimer);
+  S.writingText = document.getElementById("writing-response").value.trim();
+  buildResults();
+  show("screen-results");
+}
+
+function analyzeWriting(text) {
+  if(!text||text.length<20) return {level:"insufficient",wc:0,sc:0,avgLen:0,hasThesis:false,hasEvidence:false,hasTrans:false,notes:["Response was too short to evaluate."]};
+  const words = text.trim().split(/\s+/);
+  const wc = words.length;
+  const sentences = text.split(/[.!?]+/).filter(s=>s.trim().length>3);
+  const sc = sentences.length;
+  const avgLen = sc>0 ? Math.round(wc/sc) : 0;
+  const hasThesis = /i (agree|disagree|believe|think|argue)/i.test(text)||/in my (opinion|view)/i.test(text);
+  const hasEvidence = /for example|such as|because|specifically|like|including|when|one reason/i.test(text);
+  const hasTrans = /however|therefore|furthermore|in addition|first|second|finally|also|moreover|although/i.test(text);
+  let score = 0;
+  if(wc>=50) score++; if(wc>=80) score++; if(sc>=3) score++;
+  if(hasThesis) score++; if(hasEvidence) score++; if(hasTrans) score++;
+  if(avgLen>=8&&avgLen<=25) score++;
+  const notes = [];
+  if(!hasThesis) notes.push("Position statement not clearly identified — practice explicit claim-making.");
+  if(!hasEvidence) notes.push("Limited use of supporting evidence or examples.");
+  if(!hasTrans) notes.push("Few or no transitional words — work on sentence-to-sentence flow.");
+  if(avgLen<8) notes.push("Sentences tend to be short and simple — develop syntactic complexity.");
+  if(avgLen>28) notes.push("Some sentences may be overly long — watch for run-on constructions.");
+  if(wc<50) notes.push("Response is brief — more development needed.");
+  if(wc>=80&&sc>=3&&hasThesis&&hasEvidence) notes.push("Response shows solid basic argument structure.");
+  const level = score<=2?"developing":score<=4?"approaching":score<=5?"meeting":"exceeding";
+  return {level,score,wc,sc,avgLen,hasThesis,hasEvidence,hasTrans,notes};
+}
+
+function getLevelStyle(pct) {
+  if(pct>=0.85) return {label:"Advanced",color:"var(--success)",bg:"var(--success-light)",bar:"#2d6a4f"};
+  if(pct>=0.70) return {label:"Proficient",color:"var(--accent)",bg:"var(--accent-light)",bar:"#2c5f8a"};
+  if(pct>=0.50) return {label:"Approaching",color:"var(--warn)",bg:"var(--warn-light)",bar:"#c9921a"};
+  return {label:"Developing",color:"var(--danger)",bg:"var(--danger-light)",bar:"#8b2635"};
+}
+
+function buildResults() {
+  const rs = S.scores;
+  const rPct = rs.readingTotal>0?rs.reading/rs.readingTotal:0;
+  const wPct = rs.writingTotal>0?rs.writing/rs.writingTotal:0;
+  const mcPct = (rs.reading+rs.writing)/Math.max(1,rs.readingTotal+rs.writingTotal);
+  const rL = getLevelStyle(rPct), wL = getLevelStyle(wPct), mL = getLevelStyle(mcPct);
+  const wa = analyzeWriting(S.writingText);
+  const wLevelColors = {exceeding:{c:"var(--success)",bg:"var(--success-light)"},meeting:{c:"var(--accent)",bg:"var(--accent-light)"},approaching:{c:"var(--warn)",bg:"var(--warn-light)"},developing:{c:"var(--danger)",bg:"var(--danger-light)"},insufficient:{c:"var(--text-muted)",bg:"var(--bg)"}};
+  const wlc = wLevelColors[wa.level]||wLevelColors.developing;
+  document.getElementById("results-student-name").textContent = "Student: "+S.studentName+" · "+new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  document.getElementById("score-grid").innerHTML = `
+    <div class="score-card"><div class="sc-label">Reading</div><div class="sc-value" style="color:${rL.color}">${rs.reading}/${rs.readingTotal}</div><span class="sc-badge" style="color:${rL.color};background:${rL.bg}">${rL.label}</span></div>
+    <div class="score-card"><div class="sc-label">Writing & Language</div><div class="sc-value" style="color:${wL.color}">${rs.writing}/${rs.writingTotal}</div><span class="sc-badge" style="color:${wL.color};background:${wL.bg}">${wL.label}</span></div>
+    <div class="score-card"><div class="sc-label">MC Overall</div><div class="sc-value" style="color:${mL.color}">${Math.round(mcPct*100)}%</div><span class="sc-badge" style="color:${mL.color};background:${mL.bg}">${mL.label}</span></div>
+    <div class="score-card"><div class="sc-label">Open Writing</div><div class="sc-value" style="color:${wlc.c};font-size:16px;padding-top:6px">${wa.level.charAt(0).toUpperCase()+wa.level.slice(1)}</div><span class="sc-badge" style="color:${wlc.c};background:${wlc.bg}">${wa.wc} words</span></div>`;
+  const hardA = S.answers.filter(a=>a.diff===3);
+  const hPct = hardA.length>0?hardA.filter(a=>a.correct).length/hardA.length:null;
+  const easyA = S.answers.filter(a=>a.diff===1);
+  const ePct = easyA.length>0?easyA.filter(a=>a.correct).length/easyA.length:null;
+  const bars = [
+    {n:"Reading comprehension",p:rPct,c:rL.bar},
+    {n:"Writing & language",p:wPct,c:wL.bar},
+    ...(ePct!==null?[{n:"Foundation-level accuracy",p:ePct,c:"#2d6a4f"}]:[]),
+    ...(hPct!==null?[{n:"Advanced-level accuracy",p:hPct,c:"#8b2635"}]:[])
+  ];
+  document.getElementById("domain-bars").innerHTML = bars.map(b=>`
+    <div class="domain-row"><div class="domain-meta"><span class="domain-name">${b.n}</span><span class="domain-pct">${Math.round(b.p*100)}%</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${Math.round(b.p*100)}%;background:${b.c}"></div></div></div>`).join("");
+  const strengths=[], gaps=[];
+  if(rPct>=0.75) strengths.push("Reading comprehension — accurately identifies main idea, author's purpose, and vocabulary in context");
+  else gaps.push("Reading comprehension — needs support with inference, author's purpose, and text-based evidence");
+  if(wPct>=0.75) strengths.push("Grammar and usage — demonstrates control of subject-verb agreement, pronoun reference, and punctuation");
+  else gaps.push("Grammar and usage — review subject-verb agreement, sentence combining, and comma/semicolon rules");
+  if(wa.hasThesis) strengths.push("Written argumentation — able to state a clear position");
+  else gaps.push("Written argumentation — work on explicit claim-making and thesis construction");
+  if(wa.hasEvidence) strengths.push("Use of evidence — incorporates support and reasoning in writing");
+  else gaps.push("Use of evidence — develop the habit of supporting claims with specific reasons or examples");
+  if(wa.hasTrans) strengths.push("Sentence-level cohesion — uses transitional language effectively");
+  else gaps.push("Sentence-level cohesion — practice using transitional words and sentence variety");
+  if(hPct!==null&&hPct>=0.6) strengths.push("SAT-level difficulty — performs well on complex inference and rhetoric questions");
+  else gaps.push("SAT-level items — complex inference and rhetorical effect questions are a priority area");
+  document.getElementById("proficiency-grid").innerHTML = `
+    <div class="proficiency-card"><h4>Strengths</h4><ul>${strengths.map(s=>`<li>${s}</li>`).join("")||"<li>More data needed — performance was mixed.</li>"}</ul></div>
+    <div class="proficiency-card"><h4>Areas for development</h4><ul>${gaps.map(g=>`<li>${g}</li>`).join("")||"<li>Student demonstrated strong overall performance.</li>"}</ul></div>`;
+  document.getElementById("writing-response-display").textContent = S.writingText||"(No response submitted)";
+  const noteText = wa.notes.length>0 ? wa.notes.join(" ") : "Response meets basic expectations.";
+  document.getElementById("writing-notes").innerHTML = `<strong>Tutor notes:</strong> ${noteText}${wa.wc?" Word count: "+wa.wc+". Average sentence length: "+wa.avgLen+" words.":""}`;
+
+  // Build plain-text payload for email
+  const wrongItems = S.answers.filter(a=>!a.correct).map(a=>{
+    const q = QUESTIONS.find(q=>q.id===a.id);
+    return q ? `  - ${q.q.split('\n')[0].substring(0,80)}...` : "";
+  }).filter(Boolean).join("\n");
+
+  S.resultsPayload = `
+ELA DIAGNOSTIC RESULTS
+======================
+Student: ${S.studentName}
+Date: ${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}
+Writing prompt topic: ${S.writingPrompt.topic}
+
+SCORES
+------
+Reading comprehension: ${rs.reading}/${rs.readingTotal} (${Math.round(rPct*100)}%) — ${rL.label}
+Writing & language: ${rs.writing}/${rs.writingTotal} (${Math.round(wPct*100)}%) — ${wL.label}
+Multiple-choice overall: ${Math.round(mcPct*100)}% — ${mL.label}
+Open writing: ${wa.level.charAt(0).toUpperCase()+wa.level.slice(1)} (${wa.wc} words, ${wa.sc} sentences, avg sentence length ${wa.avgLen} words)
+${ePct!==null?"Foundation-level accuracy: "+Math.round(ePct*100)+"%":""}
+${hPct!==null?"Advanced-level accuracy: "+Math.round(hPct*100)+"%":""}
+
+STRENGTHS
+---------
+${strengths.map(s=>"• "+s).join("\n")||"• See notes above"}
+
+AREAS FOR DEVELOPMENT
+---------------------
+${gaps.map(g=>"• "+g).join("\n")||"• Student performed strongly across all areas"}
+
+WRITING RESPONSE
+----------------
+Prompt: ${S.writingPrompt.text}
+
+Response:
+${S.writingText||"(No response submitted)"}
+
+Writing analysis: ${noteText}${wa.wc?" Word count: "+wa.wc+". Average sentence length: "+wa.avgLen+" words.":""}
+
+INCORRECT ITEMS
+---------------
+${wrongItems||"None — all questions answered correctly"}
+  `.trim();
+}
+
+async function sendResults() {
+  const btn = document.getElementById("submit-btn");
+  const err = document.getElementById("error-msg");
+  const sending = document.getElementById("sending-msg");
+  btn.disabled = true;
+  btn.textContent = "Sending…";
+  err.style.display = "none";
+  sending.style.display = "block";
+  try {
+    const resp = await fetch("https://formspree.io/f/mwvzynkb", {
+      method: "POST",
+      headers: {"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify({
+        student_name: S.studentName,
+        date: new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}),
+        reading_score: S.scores.reading+"/"+S.scores.readingTotal+" ("+Math.round((S.scores.reading/Math.max(1,S.scores.readingTotal))*100)+"%)",
+        writing_language_score: S.scores.writing+"/"+S.scores.writingTotal+" ("+Math.round((S.scores.writing/Math.max(1,S.scores.writingTotal))*100)+"%)",
+        open_writing_level: analyzeWriting(S.writingText).level,
+        writing_word_count: analyzeWriting(S.writingText).wc,
+        full_results: S.resultsPayload
+      })
+    });
+    if(resp.ok){ show("screen-confirm"); }
+    else { throw new Error("Server error"); }
+  } catch(e) {
+    btn.disabled = false;
+    btn.textContent = "Send results to tutor →";
+    sending.style.display = "none";
+    err.style.display = "block";
+    err.textContent = "Something went wrong. Please try again or ask your tutor for help.";
+  }
+}
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
